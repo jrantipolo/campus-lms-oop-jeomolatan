@@ -29,10 +29,10 @@ class CoursePortal:
         print("Deadline passed. Portal locked.")
 
     def accept_submission(self):
-        if self.__is_locked == True:
-            print(ValueError("Error: Deadline has passed. Submission rejected"))
-        elif self.__is_locked == False:
-            print(f"Submission accepted for {self.student_name}")
+        if self.__is_locked:
+            raise ValueError("Error: Deadline has passed. Submission rejected.")
+        print(f"Submission accepted for {self.student_name}.")
+
 
 class StudentProfile:
     def __init__(self, student_name, student_id):
@@ -42,11 +42,15 @@ class StudentProfile:
 
     def add_points(self, points_earned):
         if points_earned < 0:
-            print(ValueError("Cannot add negative points"))
-
-        else:
-            self.__total_score = self.__total_score + points_earned
-
+            raise ValueError("Cannot add negative points")
+        self.__total_score += points_earned
 
     def get_current_score(self):
         return self.__total_score
+
+jayn = StudentProfile("Jayn", "S12345")
+curse = CoursePortal("Jayn")
+curse.lock_portal()
+#curse.accept_submission() 
+jayn.add_points(-10)
+print(jayn.get_current_score())
