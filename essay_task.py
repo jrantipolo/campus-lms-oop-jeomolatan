@@ -1,6 +1,5 @@
 from base_task import AcademicTask
 
-
 class Essay(AcademicTask):
     def __init__(self, title, max_points, minimum_words):
         super().__init__(title, max_points)
@@ -19,4 +18,4 @@ class Essay(AcademicTask):
             return float(self.max_points - (self.max_points * 0.20))
 
     def get_details(self):
-        print(f"[ESSAY] {self.title} - Max Points: {self.max_points} | Min Words: {self.__minimum_words}")
+        print(f"[ESSAY] {self.title} - Max Points: {self.max_points} | Minimum Words: {self.__minimum_words}")
