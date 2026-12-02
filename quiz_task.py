@@ -11,9 +11,9 @@ class Quiz(AcademicTask):
         self.correct_answers = correct_answers
         print(f"Quiz submitted: {self.title}")
 
-    def grade_work(self):
-        self.max_points += (self.correct_answers - self.__total_questions)
+    def grade_work(self):  
         self.is_graded = True
-
+        return float(self.max_points * self.correct_answers / self.__total_questions)
+      
     def get_details(self):
         print(f"[QUIZ] {self.title} - Max Points: {self.max_points}")
