@@ -97,8 +97,23 @@ class Quiz(AcademicTask):
         print(f"[QUIZ] {self.title} - Max Points: {self.max_points}")
 
 jayn = StudentProfile("Jayn", "S12345")
-curse = CoursePortal("Jayn")
-curse.lock_portal()
-#curse.accept_submission() 
-jayn.add_points(-10)
-print(jayn.get_current_score())
+course = CoursePortal("Biology 101")
+
+course.accept_submission(jayn.student_name)
+
+quiz1 = Quiz("Quiz 1", 10, 5)      
+quiz1.submit_work(5)
+
+quiz2 = Quiz("Quiz 2", 10, 5)
+quiz2.submit_work(4)           
+
+essay1 = Essay("Essay 1", 20, 300)
+essay1.submit_work(350)
+
+essay2 = Essay("Essay 2", 20, 300)
+essay2.submit_work(200)
+
+mixed_list = [quiz1, quiz2, essay1, essay2]
+
+grader = BatchGrader()
+grader.process_grades(mixed_list, jayn)
