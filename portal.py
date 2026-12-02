@@ -12,7 +12,7 @@ class CoursePortal:
         if self.__is_locked == True:
             print(ValueError("Error: Deadline has passed. Submission rejected"))
         elif self.__is_locked == False:
-            print(f"Submission accepted for {self.student_name}")
+            print(f"Submission accepted for {student_name}")
 
 
 
